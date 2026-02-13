@@ -1,0 +1,20 @@
+{
+  "project": "My Telegram Bot",
+  "description": "Список задач проекта. Задача помечается как done ТОЛЬКО после прохождения тестов.",
+  "features": [
+    {
+      "id": 1,
+      "title": "Команда /start",
+      "description": "Приветственное сообщение при первом запуске",
+      "status": "todo",
+      "tests_passed": false
+    },
+    {
+      "id": 2,
+      "title": "Команда /help",
+      "description": "Вывод списка доступных команд",
+      "status": "todo",
+      "tests_passed": false
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Конфигурация Ruff — линтер Python
+# https://docs.astral.sh/ruff/
+
+target-version = "py310"
+line-length = 100
+
+[lint]
+select = [
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "F",      # pyflakes
+    "I",      # isort
+    "N",      # pep8-naming
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "A",      # flake8-builtins
+    "S",      # flake8-bandit (security)
+    "T20",    # flake8-print
+]
+
+ignore = [
+    "T201",   # разрешить print() — для логов при разработке
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["S101"]      # разрешить assert в тестах
+"scripts/*" = ["N815"]    # AST visitor names требуют mixedCase (visit_AsyncFunctionDef)
+
+[lint.pep8-naming]
+# Запрет однобуквенных имён переменных через минимальную длину
+# Ruff N: проверяет naming conventions по PEP 8

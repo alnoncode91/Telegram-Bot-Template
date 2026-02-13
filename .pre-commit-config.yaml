@@ -1,0 +1,16 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: custom-lint
+        name: Custom Lint (single-letter vars + hardcoded tokens)
+        entry: python scripts/lint_custom.py
+        language: python
+        pass_filenames: false
+        always_run: true
